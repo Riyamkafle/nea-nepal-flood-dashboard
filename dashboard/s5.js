@@ -94,6 +94,24 @@
       });
       h += '<div style="margin-top:12px">' + App.card('RDNA energy-sector estimates, Rasuwa-Bhotekoshi flood (EVT-002)', badge('Not independently verified', 'unv'), rdna) + '</div>';
     }
+    var PE = D.press_estimates;
+    if (!PE || !PE.length) {
+      h += '<div class="warnbox" style="margin-top:12px">The press estimates table is not loaded, so the press estimates card cannot be shown.</div>';
+    } else {
+      var peBody = '<div class="warnbox"><b>Press-reported estimates, not observed costs.</b> These are press-reported estimates. Each comes from a search excerpt or a repeated report; the full pages were not read. They are not observed costs. They are not added to each other or to the RDNA figures above. Different outlets and assessments cover different scopes, and it is not established which figure replaces which.</div>' +
+        App.table([
+          { h: 'Item', f: function (r) { return esc(r.estimate_id) + ': ' + esc(r.item); } },
+          { h: 'Value as reported', cls: 'num', f: function (r) { return (r.value == null || r.value === '') ? 'Not recorded' : esc(String(r.value)); } },
+          { h: 'Unit', f: function (r) { return esc(r.unit); } },
+          { h: 'As stated', f: function (r) { return esc(r.as_stated_text); } },
+          { h: 'Source', f: function (r) { var s = App.S[r.source_id]; return esc(r.source_id) + (s && s.publisher ? ': ' + esc(s.publisher) : ''); } },
+          { h: 'Date text', f: function (r) { return esc(r.reported_date_text); } },
+          { h: 'Note', f: function (r) { return esc(r.note); } }
+        ], PE) +
+        '<div class="note">PE-05 repeats PE-04 and is not independent confirmation. PE-03 may be the same estimate as PE-01 at a different rounding (inference, not established).</div>' +
+        '<div class="note">September headline totals differ slightly between outlets. They are not mapped to outlets here, so only the attribution supported by the notes (USD 4.77 billion, Ratopati) is shown.</div>';
+      h += '<div style="margin-top:12px">' + App.card('Reported recovery estimates (press, unverified, not added)', badge('Not independently verified', 'unv'), peBody) + '</div>';
+    }
     root.innerHTML = h;
   });
 })();

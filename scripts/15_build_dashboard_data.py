@@ -20,13 +20,14 @@ CSVS = {
     "gap": ROOT / "data" / "processed" / "generation_gap_scenarios.csv",
     "conflicts": ROOT / "data" / "cleaned" / "known_conflicts.csv",
     "rdna_claims": ROOT / "data" / "cleaned" / "rdna_claims.csv",
+    "press_estimates": ROOT / "data" / "cleaned" / "press_estimates.csv",
 }
 JSONS = {"annual": "annual.json", "trade": "trade.json", "projects": "projects.json", "status_log": "status_log.json",
          "events": "events.json", "sources": "sources.json", "assets": "assets.json",
          "evacuation": "evacuation.json", "baseline": "baseline.json"}
-EXPECTED_COUNTS = {"annual": 7, "trade": 14, "projects": 22, "status_log": 24, "events": 4, "sources": 22,
+EXPECTED_COUNTS = {"annual": 7, "trade": 14, "projects": 22, "status_log": 24, "events": 4, "sources": 30,
                    "assets": 12, "evacuation": 14, "baseline": 21,
-                   "monthly": 216, "monthly_baseline": 72, "gap": 99, "conflicts": 23, "rdna_claims": 21}
+                   "monthly": 216, "monthly_baseline": 72, "gap": 99, "conflicts": 23, "rdna_claims": 21, "press_estimates": 10}
 
 
 def native(o):
