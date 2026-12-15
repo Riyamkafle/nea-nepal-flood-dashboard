@@ -24,7 +24,7 @@
     var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="' + esc(o.title || 'chart') + '" style="max-width:100%;height:auto">';
     ticks.forEach(function (t) {
       s += '<line x1="' + M.l + '" x2="' + (W - M.r) + '" y1="' + f.y(t).toFixed(1) + '" y2="' + f.y(t).toFixed(1) + '" stroke="#e3e7ee"/>' +
-        '<text x="' + (M.l - 6) + '" y="' + (f.y(t) + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#5d6675">' + App.fmt(t, o.dec || 0) + '</text>';
+        '<text x="' + (M.l - 6) + '" y="' + (f.y(t) + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#5d6675">' + App.fmt(t, o.tickDec != null ? o.tickDec : (o.dec || 0)) + '</text>';
     });
     var step = nCat > 14 ? Math.ceil(nCat / 14) : 1;
     (o.labels || []).forEach(function (l, i) {
