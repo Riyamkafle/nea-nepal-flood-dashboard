@@ -50,5 +50,14 @@
   window.addEventListener('hashchange', function () { show(fromHash(), true); });
   document.getElementById('side-toggle').addEventListener('click', function () { document.body.classList.toggle('side-collapsed'); });
   document.getElementById('menu-btn').addEventListener('click', function () { document.body.classList.toggle('side-open'); });
+  PAGES.forEach(function (p, i) {
+    var pg = document.getElementById('page-' + p.id);
+    if (!pg || pg.querySelector('.pager')) return;
+    var prev = PAGES[i - 1], next = PAGES[i + 1], d = document.createElement('nav');
+    d.className = 'pager'; d.setAttribute('aria-label', 'Page navigation');
+    d.innerHTML = (prev ? '<a class="pg-prev" href="#' + prev.id + '"><small>Previous</small><span>' + prev.n + '. ' + prev.label + '</span></a>' : '<span></span>') +
+      (next ? '<a class="pg-next" href="#' + next.id + '"><small>Next</small><span>' + next.n + '. ' + next.label + '</span></a>' : '<span></span>');
+    pg.appendChild(d);
+  });
   show(fromHash(), false);
 })();
