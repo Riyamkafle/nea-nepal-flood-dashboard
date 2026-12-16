@@ -298,3 +298,9 @@ body.side-collapsed .side-top,body.side-collapsed .side-foot>img.side-bot{displa
 #ov-body .chip{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:12px;font-size:var(--fs-cap);color:var(--ink2);background:#fff;white-space:nowrap}
 #ov-body .chip-no{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}
 @media (max-width:900px){#ov-body .rg-row{grid-template-columns:1fr 96px;row-gap:var(--sp-2)}#ov-body .rg-bar{grid-column:1/-1;order:3}}
+
+/* ov readable ink */
+:root{--ink2:#1F2D28;--fs-cap:.8125rem;--fs-body:.9375rem}
+#ov-body .cap,#ov-body .card .cap,#ov-body .card-sub,#ov-body .note,#ov-body .sbl,#ov-body .sbl li,#ov-body .rs span,#ov-body .hb,#ov-body .hb span,#ov-body .kpi p,#ov-body .kpi ul,#ov-body .kpi li,#ov-body .eqb p,#ov-body .eqb li,#ov-body .hero-sum li,#ov-body .hero-sum p,#ov-body .rg-n small,#ov-body .rg-list .cap,#ov-body .chip,#ov-body .mapinset span,#ov-body .hero-c .cap,#ov-body .ovchart text,#ov-body table{color:#1F2D28 !important}
+#ov-body .cap,#ov-body .card .cap,#ov-body .sbl,#ov-body .eqb .cap,#ov-body .rg-n small{font-size:.8125rem !important}
+#ov-body .hb,#ov-body .kpi p,#ov-body .kpi li,#ov-body .eqb p,#ov-body .hero-sum li{font-size:.9375rem}
