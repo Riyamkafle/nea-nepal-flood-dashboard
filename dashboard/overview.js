@@ -261,6 +261,21 @@
         var vw = document.createElement('div'); vw.className = 'rg-list'; vw.innerHTML = vh + '<p class="cap">Bars are scaled to the largest of the six rows shown. Listed MW is installed or licensed capacity, not damaged MW.</p>';
         tw.parentNode.replaceChild(vw, tw);
       }
+    })();
+    (function () {
+      var mc = root.querySelector('.master');
+      if (!mc || root.querySelector('.timeline')) { return; }
+      var EV = (D.events || []).slice().sort(function (a, b) { return String(a.event_date || '9999').localeCompare(String(b.event_date || '9999')); });
+      function cut(s, n) { s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 3) + '...' : s; }
+      var items = EV.map(function (e) {
+        return '<li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><div><b>' + esc(e.event_date || 'date not stated') + '</b> <span class="chip">' + esc(e.event_id) + '</span> <span class="chip chip-no">Not independently verified</span>' +
+          '<div class="tl-t">' + esc(e.description || 'description not stated') + '</div>' +
+          '<div class="cap">' + (e.location ? 'Location as stored: ' + esc(e.location) + '. ' : '') + (e.notes ? 'Note: ' + esc(cut(e.notes, 160)) : '') + '</div></div></li>';
+      }).join('');
+      items += '<li class="tl-item tl-gap"><span class="tl-dot" aria-hidden="true"></span><div><b>Restoration, recovery and current position</b><div class="tl-t">Not stored. No verified restoration or recovery observations are currently available in the stored data. There are later event records, but their status is unverified.</div></div></li>';
+      var cd = document.createElement('div'); cd.className = 'ovfull timeline';
+      cd.innerHTML = App.card('Event timeline', 'Events in date order, as stored. Dates and descriptions are shown as recorded and none is independently verified. Events are kept separate and are not added together.', '<ol class="tl">' + items + '</ol><a class="viewlink" href="#flood">View flood events and damage</a>');
+      mc.parentNode.insertBefore(cd, mc);
     })(); })();
     (function () {
       var svgEl = root.querySelector('#nepmap');

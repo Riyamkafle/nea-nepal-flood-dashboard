@@ -314,3 +314,12 @@ body.side-collapsed .side-top,body.side-collapsed .side-foot>img.side-bot{displa
 .pager span{font:600 .9375rem var(--serif)}
 .pager .pg-next{text-align:right;margin-left:auto}
 @media (max-width:560px){.pager{flex-direction:column}.pager a{max-width:none}.pager .pg-next{text-align:left;margin-left:0}}
+
+/* ov timeline */
+#ov-body .tl{list-style:none;margin:var(--sp-3) 0 0;padding:0;position:relative}
+#ov-body .tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+#ov-body .tl-item{position:relative;padding:0 0 var(--sp-4) 34px}
+#ov-body .tl-dot{position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 1px var(--blue)}
+#ov-body .tl-t{font-size:var(--fs-body);margin:var(--sp-1) 0}
+#ov-body .tl-gap .tl-dot{background:#fff;box-shadow:0 0 0 2px #8A9A93}
+#ov-body .tl-gap>div{border:1px dashed #8A9A93;border-radius:8px;padding:var(--sp-3);background:#FBFCFA}
